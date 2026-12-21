@@ -47,7 +47,7 @@ export default function MobileHeaderMenu({ language, userId, isLoggedIn, logoutL
           <div className="flex flex-col gap-3">
             <TrainingsDropdown language={language} />
             <IcmsManualsDropdown language={language} />
-            <LanguageSwitcher currentLanguage={language} userId={userId} />
+            <LanguageSwitcher currentLanguage={language} userId={userId} align="left" />
             {isLoggedIn && (
               <form action="/api/auth/logout" method="POST">
                 <button
