@@ -6,6 +6,7 @@
 // corrected content array (media blocks included, unchanged) rather than a
 // partial diff, so this never has to guess which blocks were meant to survive.
 // Admin-gated, same requireAdmin pattern as the other admin slide routes.
+import type { Language, LocalizedText } from '@/lib/i18n/core';
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -17,7 +18,7 @@ type AdminProfile = {
 
 type FieldEdit = {
   blockIndex: number
-  lang: 'en' | 'es'
+  lang: Language
   value: string
 }
 
@@ -31,7 +32,7 @@ type Patch = {
   // fixing and must not risk mistyping a media URL it never touches).
   content?: ContentBlock[]
   fields?: FieldEdit[]
-  title?: { en: string; es: string }
+  title?: LocalizedText
 }
 
 type PatchResult = {
@@ -141,12 +142,12 @@ export async function POST(req: NextRequest) {
 
       const currentContent = (
         (currentResult.data as { content: ContentBlock[] | null }).content ?? []
-      ).slice() as Array<ContentBlock & { text?: { en: string; es: string } }>
+      ).slice() as Array<ContentBlock & { text?: LocalizedText }>
 
       let fieldError: string | null = null
       for (const edit of fields) {
         const block = currentContent[edit.blockIndex] as
-          | (ContentBlock & { text?: { en: string; es: string } })
+          | (ContentBlock & { text?: LocalizedText })
           | undefined
         if (!block || !block.text || (edit.lang !== 'en' && edit.lang !== 'es')) {
           fieldError = `Invalid field edit at blockIndex ${edit.blockIndex}`

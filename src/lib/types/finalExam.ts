@@ -1,6 +1,7 @@
 // src/lib/types/finalExam.ts
+import type { Language } from '@/lib/i18n/core';
 
-export type Lang = 'en' | 'es';
+export type Lang = Language;
 
 export interface LocalizedText {
   en: string;

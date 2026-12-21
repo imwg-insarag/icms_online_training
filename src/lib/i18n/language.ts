@@ -1,9 +1,16 @@
 // src/lib/i18n/language.ts
-// Internationalization helpers for EN/ES support
+// Server-side language helpers (reads the user_language cookie).
 // ESTE ARQUIVO É SERVER-SIDE ONLY
 
 import { cookies } from 'next/headers';
-import type { Language, BilingualText } from '@/lib/types/database';
+import type { Language } from '@/lib/types/database';
+import {
+  isLanguage,
+  normalizeLanguage,
+  tr,
+  LANGUAGE_META,
+  type LocalizedText,
+} from './core';
 
 /**
  * Get current language from cookie (server-side ONLY)
@@ -11,62 +18,36 @@ import type { Language, BilingualText } from '@/lib/types/database';
  */
 export async function getCurrentLanguage(): Promise<Language> {
   const cookieStore = await cookies();
-  const langCookie = cookieStore.get('user_language');
-  
-  if (langCookie?.value === 'es') return 'es';
-  if (langCookie?.value === 'en') return 'en';
-  
-  return 'en'; // Default fallback
+  return normalizeLanguage(cookieStore.get('user_language')?.value);
 }
 
 /**
- * Translate a bilingual object to current language
- * Falls back to English if translation missing
+ * Translate a localized object to the current language
+ * (falls back to English when a translation is missing)
  */
 export function t(
-  translations: BilingualText | null | undefined,
+  translations: Partial<LocalizedText> | null | undefined,
   language: Language
 ): string {
-  if (!translations) return '';
-  return translations[language] || translations.en || '';
+  return tr(translations, language);
 }
 
 /**
  * Translate a field from database JSONB
- * Handles null/undefined safely
  */
 export function translateField<T>(
-  field: { en: T; es: T } | null | undefined,
+  field: ({ en: T } & Partial<Record<Language, T>>) | null | undefined,
   language: Language
 ): T | null {
   if (!field) return null;
+  if (typeof field.en === 'string') return tr(field as unknown as LocalizedText, language) as unknown as T;
   return field[language] || field.en;
 }
 
-/**
- * Get opposite language (for toggle)
- */
-export function getOppositeLanguage(language: Language): Language {
-  return language === 'en' ? 'es' : 'en';
-}
-
-/**
- * Format language name
- */
 export function getLanguageName(language: Language): string {
-  return language === 'en' ? 'English' : 'Español';
+  return LANGUAGE_META[language]?.nativeName ?? 'English';
 }
 
-/**
- * Get language flag emoji
- */
-export function getLanguageFlag(language: Language): string {
-  return language === 'en' ? '🇬🇧' : '🇪🇸';
-}
-
-/**
- * Validate language string
- */
 export function isValidLanguage(value: unknown): value is Language {
-  return value === 'en' || value === 'es';
+  return isLanguage(value);
 }

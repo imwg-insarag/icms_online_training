@@ -1,6 +1,7 @@
 // src/app/api/admin/quiz/bulk-import/route.ts
 // POST: create multiple module-quiz questions at once, from a pasted JSON
 // array (mirrors /api/admin/slides/bulk-import). Requires admin role.
+import type { LocalizedText } from '@/lib/i18n/core';
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -11,7 +12,7 @@ type AdminProfile = {
   user_role: string | null
 }
 
-type LocalizedField = { en: string; es: string }
+type LocalizedField = LocalizedText
 
 type ImportOption = { id: string; text: LocalizedField }
 

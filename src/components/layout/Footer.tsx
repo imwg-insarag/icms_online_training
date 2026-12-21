@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { tr } from "@/lib/i18n/core";
+import { getCurrentLanguage } from "@/lib/i18n/language";
 
-export default function Footer() {
+export default async function Footer() {
+  const language = await getCurrentLanguage();
+  const t = (en: string, es: string) => tr({ en, es }, language);
   return (
     <footer className="w-full bg-[#0B4A7C]">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -17,10 +21,10 @@ export default function Footer() {
           />
 
           <div className="mt-5 text-sm font-semibold text-white">
-            International Search and Rescue Advisory Group
+            {t("International Search and Rescue Advisory Group", "Grupo Asesor Internacional de Operaciones de Búsqueda y Rescate")}
           </div>
           <div className="mt-1 text-xs text-white/80">
-            United Nations Office for the Coordination of Humanitarian Affairs
+            {t("United Nations Office for the Coordination of Humanitarian Affairs", "Oficina de las Naciones Unidas para la Coordinación de Asuntos Humanitarios")}
           </div>
 
           {/* Divider */}
@@ -29,34 +33,36 @@ export default function Footer() {
           {/* Links ativados */}
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-white/90">
             <Link
-              href="/about"
+              href="/#about"
               className="transition hover:text-white hover:underline"
             >
-              About
+              {t("About", "Acerca de")}
             </Link>
-            <Link
-              href="/contact"
+            <a
+              href="https://www.insarag.org"
+              target="_blank"
+              rel="noopener noreferrer"
               className="transition hover:text-white hover:underline"
             >
-              Contact
-            </Link>
+              insarag.org
+            </a>
             <Link
               href="/terms"
               className="transition hover:text-white hover:underline"
             >
-              Terms of Use
+              {t("Terms of Use", "Términos de Uso")}
             </Link>
             <Link
               href="/privacy"
               className="transition hover:text-white hover:underline"
             >
-              Privacy Policy
+              {t("Privacy Policy", "Política de Privacidad")}
             </Link>
           </nav>
 
           {/* Copyright */}
           <div className="mt-8 text-xs text-white/70">
-            © {new Date().getFullYear()} INSARAG. All rights reserved.
+            © {new Date().getFullYear()} INSARAG. {t("All rights reserved.", "Todos los derechos reservados.")}
           </div>
         </div>
       </div>

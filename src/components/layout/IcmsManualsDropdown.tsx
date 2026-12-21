@@ -1,4 +1,6 @@
 'use client';
+import { tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 // src/components/layout/IcmsManualsDropdown.tsx
 // Header nav item mirroring TrainingsDropdown — a button that opens a panel
@@ -9,7 +11,7 @@ import { useState, useRef, useEffect } from 'react';
 import { icmsManuals } from '@/lib/data/icmsManuals';
 
 interface IcmsManualsDropdownProps {
-  language: 'en' | 'es';
+  language: Language;
   /** Rendered inside the trigger button; omit for the default text label. */
   className?: string;
 }
@@ -52,7 +54,7 @@ export default function IcmsManualsDropdown({ language, className }: IcmsManuals
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <span>{language === 'en' ? 'ICMS3.0 Manuals' : 'Manuales ICMS3.0'}</span>
+        <span>{tr({ en: 'ICMS3.0 Manuals', es: 'Manuales ICMS3.0' }, language)}</span>
         <svg
           className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -68,7 +70,7 @@ export default function IcmsManualsDropdown({ language, className }: IcmsManuals
           <div className="p-2">
             <div className="border-b border-gray-100 px-3 py-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                {language === 'en' ? 'Official Documentation' : 'Documentación Oficial'}
+                {tr({ en: 'Official Documentation', es: 'Documentación Oficial' }, language)}
               </p>
             </div>
 
@@ -94,8 +96,8 @@ export default function IcmsManualsDropdown({ language, className }: IcmsManuals
                   </div>
 
                   <div className="flex-1">
-                    <h3 className="text-sm font-semibold text-gray-900">{manual.title[language]}</h3>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-gray-600">{manual.description[language]}</p>
+                    <h3 className="text-sm font-semibold text-gray-900">{tr(manual.title, language)}</h3>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-gray-600">{tr(manual.description, language)}</p>
                   </div>
 
                   <svg className="mt-1 h-4 w-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

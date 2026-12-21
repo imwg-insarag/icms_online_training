@@ -1,13 +1,15 @@
 "use client";
+import type { Language, LocalizedText } from '@/lib/i18n/core';
+import { tr } from '@/lib/i18n/core';
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 interface Slide {
-  title: { en: string; es: string };
-  subtitle: { en: string; es: string };
-  cta: { en: string; es: string };
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  cta: LocalizedText;
   ctaHref: string;
   bgImage: string;
   bgImageRight?: string;
@@ -32,8 +34,8 @@ const slides: Slide[] = [
       es: "Capacitación en Línea ICMS3.0",
     },
     subtitle: {
-      en: "Master the updated coordination and management system — 10 modules, self-paced",
-      es: "Domina el sistema de coordinación y gestión actualizado — 10 módulos, a tu ritmo",
+      en: "Master the updated coordination and management system — 8 modules, self-paced",
+      es: "Domina el sistema de coordinación y gestión actualizado — 8 módulos, a tu ritmo",
     },
     cta: { en: "Start the course", es: "Iniciar el curso" },
     ctaHref: "/courses/icms-30-online-training",
@@ -56,7 +58,7 @@ const slides: Slide[] = [
 ];
 
 
-export default function HeroCarousel({ language = "en" }: { language?: string }) {
+export default function HeroCarousel({ language = "en" }: { language?: Language }) {
   const [current, setCurrent] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -81,8 +83,8 @@ export default function HeroCarousel({ language = "en" }: { language?: string })
   }, [next]);
 
   const slide = slides[current];
-  const getText = (field: { en: string; es: string }) =>
-    language === "en" ? field.en : field.es;
+  const getText = (field: LocalizedText) =>
+    tr(field, language);
 
   // Mask suave: imagem esquerda funde para o centro
   const maskLeft = "linear-gradient(to right, black 0%, black 25%, transparent 65%)";

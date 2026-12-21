@@ -1,6 +1,7 @@
 // src/app/admin/slides/page.tsx
 // Admin panel — manage slide media content
 // Protected: admin role only
+import type { LocalizedText } from '@/lib/i18n/core';
 
 import type { ComponentProps } from 'react'
 import { redirect } from 'next/navigation'
@@ -53,7 +54,7 @@ type AdminSlide = AdminModule['module_slides'][number]
 
 function normalizeLocalizedField(
   value: string | LocalizedLike | null | undefined
-): { en: string; es: string } {
+): LocalizedText {
   if (!value) {
     return { en: '', es: '' }
   }

@@ -1,10 +1,10 @@
+import { tr } from '@/lib/i18n/core';
 import { redirect } from "next/navigation";
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { getCurrentLanguage, t } from "@/lib/i18n/language";
-import { landing, common } from "@/lib/i18n/translations";
 import HeroCarousel from "@/components/layout/HeroCarousel";
 import IcmsManualsSection from "@/components/layout/IcmsManualsSection";
 
@@ -55,14 +55,10 @@ export default async function HomePage({
                   </svg>
                 </div>
                 <h4 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-900">
-                  {language === "en"
-                    ? "INSARAG Frameworks & Tools"
-                    : "Marcos y Herramientas INSARAG"}
+                  {tr({ en: "INSARAG Frameworks & Tools", es: "Marcos y Herramientas INSARAG" }, language)}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "INSARAG-aligned content to support a shared operational understanding across teams."
-                    : "Contenido alineado con INSARAG para apoyar una comprensión operativa común entre equipos."}
+                  {tr({ en: "INSARAG-aligned content to support a shared operational understanding across teams.", es: "Contenido alineado con INSARAG para apoyar una comprensión operativa común entre equipos." }, language)}
                 </p>
               </div>
             </div>
@@ -82,12 +78,10 @@ export default async function HomePage({
                   </svg>
                 </div>
                 <h4 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-900">
-                  {language === "en" ? "Global USAR Community" : "Comunidad USAR Global"}
+                  {tr({ en: "Global USAR Community", es: "Comunidad USAR Global" }, language)}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "A learning space designed for INSARAG teams worldwide, respecting regional contexts."
-                    : "Un espacio de aprendizaje para equipos INSARAG en todo el mundo, respetando contextos regionales."}
+                  {tr({ en: "A learning space designed for INSARAG teams worldwide, respecting regional contexts.", es: "Un espacio de aprendizaje para equipos INSARAG en todo el mundo, respetando contextos regionales." }, language)}
                 </p>
               </div>
             </div>
@@ -107,14 +101,10 @@ export default async function HomePage({
                   </svg>
                 </div>
                 <h4 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-900">
-                  {language === "en"
-                    ? "Flexible Online Learning"
-                    : "Aprendizaje Flexible en Línea"}
+                  {tr({ en: "Flexible Online Learning", es: "Aprendizaje Flexible en Línea" }, language)}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "Self-paced courses accessible anytime, adapted to operational routines and time zones."
-                    : "Cursos a tu ritmo, accesibles en cualquier momento, adaptados a rutinas operativas y husos horarios."}
+                  {tr({ en: "Self-paced courses accessible anytime, adapted to operational routines and time zones.", es: "Cursos a tu ritmo, accesibles en cualquier momento, adaptados a rutinas operativas y husos horarios." }, language)}
                 </p>
               </div>
             </div>
@@ -134,14 +124,10 @@ export default async function HomePage({
                   </svg>
                 </div>
                 <h4 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-900">
-                  {language === "en"
-                    ? "Operational-Oriented Content"
-                    : "Contenido Enfocado en Operaciones"}
+                  {tr({ en: "Operational-Oriented Content", es: "Contenido Enfocado en Operaciones" }, language)}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "Practical learning that supports preparation for exercises, simulations, and operational environments."
-                    : "Aprendizaje práctico para apoyar la preparación para ejercicios, simulaciones y entornos operativos."}
+                  {tr({ en: "Practical learning that supports preparation for exercises, simulations, and operational environments.", es: "Aprendizaje práctico para apoyar la preparación para ejercicios, simulaciones y entornos operativos." }, language)}
                 </p>
               </div>
             </div>
@@ -161,14 +147,10 @@ export default async function HomePage({
                   </svg>
                 </div>
                 <h4 className="mt-4 text-sm font-bold uppercase tracking-wide text-gray-900">
-                  {language === "en"
-                    ? "Continuous & Complementary Learning"
-                    : "Aprendizaje Continuo y Complementario"}
+                  {tr({ en: "Continuous & Complementary Learning", es: "Aprendizaje Continuo y Complementario" }, language)}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "Designed to complement workshops and field activities, reinforcing learning without replacing them."
-                    : "Diseñado para complementar talleres y actividades presenciales, reforzando el aprendizaje sin reemplazarlos."}
+                  {tr({ en: "Designed to complement workshops and field activities, reinforcing learning without replacing them.", es: "Diseñado para complementar talleres y actividades presenciales, reforzando el aprendizaje sin reemplazarlos." }, language)}
                 </p>
               </div>
             </div>
@@ -184,7 +166,7 @@ export default async function HomePage({
     {/* LEFT — Courses */}
     <div className="space-y-5">
       <h2 className="text-2xl font-extrabold text-gray-900">
-        {language === "en" ? "Available Courses" : "Cursos Disponibles"}
+        {tr({ en: "Available Courses", es: "Cursos Disponibles" }, language)}
       </h2>
 
       {/* ICMS3.0 */}
@@ -193,29 +175,27 @@ export default async function HomePage({
         <div className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <span className="rounded-full bg-[#0B4A7C]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B4A7C]">
-              {language === "en" ? "Coordination" : "Coordinación"}
+              {tr({ en: "Coordination", es: "Coordinación" }, language)}
             </span>
             <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-700">
-              {language === "en" ? "Available" : "Disponible"}
+              {tr({ en: "Available", es: "Disponible" }, language)}
             </span>
           </div>
           <h3 className="text-lg font-extrabold text-gray-900">
-            {language === "en" ? "INSARAG Coordination and Management System" : "Sistema de Coordinación y Gestión INSARAG"}
+            {tr({ en: "INSARAG Coordination and Management System", es: "Sistema de Coordinación y Gestión INSARAG" }, language)}
           </h3>
           <p className="mt-0.5 text-sm font-semibold text-[#0B4A7C]">ICMS3.0</p>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">
-            {language === "en"
-              ? "Comprehensive introduction to ICMS3.0 — covering the RDC, UCC, OSOCC, and the full coordination architecture for international USAR responses."
-              : "Introducción integral al ICMS3.0 — cubre el RDC, UCC, OSOCC y la arquitectura completa de coordinación para respuestas USAR internacionales."}
+            {tr({ en: "Comprehensive introduction to ICMS3.0 — covering the RDC, UCC, OSOCC, and the full coordination architecture for international USAR responses.", es: "Introducción integral al ICMS3.0 — cubre el RDC, UCC, OSOCC y la arquitectura completa de coordinación para respuestas USAR internacionales." }, language)}
           </p>
           <div className="mt-3 flex flex-wrap gap-3 text-xs text-gray-500">
-            <span>⏱ {language === "en" ? "8 hours" : "8 horas"}</span>
-            <span>📚 {language === "en" ? "10 modules" : "10 módulos"}</span>
-            <span>🎓 {language === "en" ? "Certificate included" : "Certificado incluido"}</span>
+            <span>⏱ {tr({ en: "8 hours", es: "8 horas" }, language)}</span>
+            <span>📚 {tr({ en: "8 modules", es: "8 módulos" }, language)}</span>
+            <span>🎓 {tr({ en: "Certificate included", es: "Certificado incluido" }, language)}</span>
           </div>
           <div className="mt-4">
             <Link href="/courses/icms-30-online-training" className="block w-full rounded-xl bg-[#0B4A7C] px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-[#083457]">
-              {language === "en" ? "Start Course →" : "Iniciar Curso →"}
+              {tr({ en: "Start Course →", es: "Iniciar Curso →" }, language)}
             </Link>
           </div>
         </div>
@@ -227,31 +207,29 @@ export default async function HomePage({
         <div className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <span className="rounded-full bg-[#1a6fa3]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1a6fa3]">
-              {language === "en" ? "Operations" : "Operaciones"}
+              {tr({ en: "Operations", es: "Operaciones" }, language)}
             </span>
             <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-700">
-              {language === "en" ? "Available" : "Disponible"}
+              {tr({ en: "Available", es: "Disponible" }, language)}
             </span>
           </div>
           <h3 className="text-lg font-extrabold text-gray-900">
-            {language === "en" ? "USAR Coordination Operator" : "Operador de Coordinación USAR"}
+            {tr({ en: "USAR Coordination Operator", es: "Operador de Coordinación USAR" }, language)}
           </h3>
           <p className="mt-0.5 text-sm font-semibold text-[#1a6fa3]">
-            {language === "en" ? "RDC & UCC Functions" : "Funciones RDC y UCC"}
+            {tr({ en: "RDC & UCC Functions", es: "Funciones RDC y UCC" }, language)}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">
-            {language === "en"
-              ? "Deep dive into the operational roles of the Reception and Departure Centre (RDC) and the USAR Coordination Cell (UCC) during international disaster responses."
-              : "Profundización en los roles operacionales del Centro de Recepción y Salida (RDC) y la Célula de Coordinación USAR (UCC) durante respuestas internacionales a desastres."}
+            {tr({ en: "Deep dive into the operational roles of the Reception and Departure Centre (RDC) and the USAR Coordination Cell (UCC) during international disaster responses.", es: "Profundización en los roles operacionales del Centro de Recepción y Salida (RDC) y la Célula de Coordinación USAR (UCC) durante respuestas internacionales a desastres." }, language)}
           </p>
           <div className="mt-3 flex flex-wrap gap-3 text-xs text-gray-500">
-            <span>⏱ {language === "en" ? "3 hours" : "3 horas"}</span>
-            <span>📚 {language === "en" ? "3 modules" : "3 módulos"}</span>
-            <span>🎓 {language === "en" ? "Certificate included" : "Certificado incluido"}</span>
+            <span>⏱ {tr({ en: "3 hours", es: "3 horas" }, language)}</span>
+            <span>📚 {tr({ en: "3 modules", es: "3 módulos" }, language)}</span>
+            <span>🎓 {tr({ en: "Certificate included", es: "Certificado incluido" }, language)}</span>
           </div>
           <div className="mt-4">
             <Link href="/courses/usar-coordination-course" className="block w-full rounded-xl bg-[#1a6fa3] px-5 py-2.5 text-center text-sm font-bold text-white transition hover:bg-[#155d8a]">
-              {language === "en" ? "Start Course →" : "Iniciar Curso →"}
+              {tr({ en: "Start Course →", es: "Iniciar Curso →" }, language)}
             </Link>
           </div>
         </div>
@@ -261,28 +239,20 @@ export default async function HomePage({
     {/* RIGHT — About */}
     <div className="lg:sticky lg:top-24 lg:self-start">
       <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-        {language === "en" ? "About the Training Platform" : "Sobre la Plataforma de Capacitación"}
+        {tr({ en: "About the Training Platform", es: "Sobre la Plataforma de Capacitación" }, language)}
       </h2>
       <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-700">
         <p>
-          {language === "en"
-            ? "The INSARAG Online Training Platform is a global learning environment designed to support the INSARAG network in the dissemination of standardized knowledge, tools, and guidance relevant to international USAR coordination."
-            : "La Plataforma de Capacitación en Línea de INSARAG es un entorno de aprendizaje global diseñado para apoyar a la red INSARAG en la difusión de conocimientos estandarizados, herramientas y orientación relevantes para la coordinación internacional USAR."}
+          {tr({ en: "The INSARAG Online Training Platform is a global learning environment designed to support the INSARAG network in the dissemination of standardized knowledge, tools, and guidance relevant to international USAR coordination.", es: "La Plataforma de Capacitación en Línea de INSARAG es un entorno de aprendizaje global diseñado para apoyar a la red INSARAG en la difusión de conocimientos estandarizados, herramientas y orientación relevantes para la coordinación internacional USAR." }, language)}
         </p>
         <p>
-          {language === "en"
-            ? "The platform provides a structured and accessible space for self-paced online courses that respond to evolving operational needs of the network. It is intended to complement existing INSARAG training mechanisms by offering flexible learning opportunities that can be accessed anytime and anywhere."
-            : "La plataforma proporciona un espacio estructurado y accesible para cursos en línea de autoaprendizaje que responden a las necesidades operativas en evolución de la red. Está destinada a complementar los mecanismos de capacitación existentes de INSARAG al ofrecer oportunidades de aprendizaje flexibles que se pueden acceder en cualquier momento y lugar."}
+          {tr({ en: "The platform provides a structured and accessible space for self-paced online courses that respond to evolving operational needs of the network. It is intended to complement existing INSARAG training mechanisms by offering flexible learning opportunities that can be accessed anytime and anywhere.", es: "La plataforma proporciona un espacio estructurado y accesible para cursos en línea de autoaprendizaje que responden a las necesidades operativas en evolución de la red. Está destinada a complementar los mecanismos de capacitación existentes de INSARAG al ofrecer oportunidades de aprendizaje flexibles que se pueden acceder en cualquier momento y lugar." }, language)}
         </p>
         <p>
-          {language === "en"
-            ? "As an initial step, the platform hosts the ICMS3.0 online training, supporting the introduction and operational understanding of the updated system. This course is part of the broader capacity-building efforts accompanying the implementation of ICMS3.0 and aims to ensure a consistent baseline of knowledge across the INSARAG community."
-            : "Como paso inicial, la plataforma alberga la capacitación en línea de ICMS3.0, apoyando la introducción y comprensión operativa del sistema actualizado. Este curso es parte de los esfuerzos más amplios de desarrollo de capacidades que acompañan la implementación de ICMS3.0."}
+          {tr({ en: "As an initial step, the platform hosts the ICMS3.0 online training, supporting the introduction and operational understanding of the updated system. This course is part of the broader capacity-building efforts accompanying the implementation of ICMS3.0 and aims to ensure a consistent baseline of knowledge across the INSARAG community.", es: "Como paso inicial, la plataforma alberga la capacitación en línea de ICMS3.0, apoyando la introducción y comprensión operativa del sistema actualizado. Este curso es parte de los esfuerzos más amplios de desarrollo de capacidades que acompañan la implementación de ICMS3.0." }, language)}
         </p>
         <p>
-          {language === "en"
-            ? "Over time, the platform may also support additional courses of common interest to the network, contributing to continuous learning and knowledge sharing while maintaining alignment with INSARAG structures and working groups."
-            : "Con el tiempo, la plataforma también puede apoyar cursos adicionales de interés común para la red, contribuyendo al aprendizaje continuo y al intercambio de conocimientos mientras mantiene la alineación con las estructuras y grupos de trabajo de INSARAG."}
+          {tr({ en: "Over time, the platform may also support additional courses of common interest to the network, contributing to continuous learning and knowledge sharing while maintaining alignment with INSARAG structures and working groups.", es: "Con el tiempo, la plataforma también puede apoyar cursos adicionales de interés común para la red, contribuyendo al aprendizaje continuo y al intercambio de conocimientos mientras mantiene la alineación con las estructuras y grupos de trabajo de INSARAG." }, language)}
         </p>
       </div>
     </div>
@@ -300,12 +270,10 @@ export default async function HomePage({
           {/* Título + intro */}
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-              {language === "en" ? "About INSARAG" : "Sobre INSARAG"}
+              {tr({ en: "About INSARAG", es: "Sobre INSARAG" }, language)}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-gray-600">
-              {language === "en"
-                ? "The International Search and Rescue Advisory Group (INSARAG) was established in 1991, born from the cooperation of specialized USAR teams following the devastating earthquakes in Mexico (1985) and Armenia (1988). Created within the UN framework to avoid duplicating existing structures, INSARAG has since become the global reference for international search and rescue coordination."
-                : "El Grupo Asesor Internacional de Búsqueda y Rescate (INSARAG) fue establecido en 1991, surgió de la cooperación de equipos especializados de USAR tras los devastadores terremoto en México (1985) y Armenia (1988). Creado dentro del marco de la ONU para evitar duplicar estructuras existentes, INSARAG se ha convertido desde entonces en la referencia global para la coordinación internacional de búsqueda y rescate."}
+              {tr({ en: "The International Search and Rescue Advisory Group (INSARAG) was established in 1991, born from the cooperation of specialized USAR teams following the devastating earthquakes in Mexico (1985) and Armenia (1988). Created within the UN framework to avoid duplicating existing structures, INSARAG has since become the global reference for international search and rescue coordination.", es: "El Grupo Asesor Internacional de Búsqueda y Rescate (INSARAG) fue establecido en 1991, surgió de la cooperación de equipos especializados de USAR tras los devastadores terremoto en México (1985) y Armenia (1988). Creado dentro del marco de la ONU para evitar duplicar estructuras existentes, INSARAG se ha convertido desde entonces en la referencia global para la coordinación internacional de búsqueda y rescate." }, language)}
             </p>
           </div>
 
@@ -325,12 +293,10 @@ export default async function HomePage({
                   <span className="text-sm font-bold text-[#0B4A7C]">1991</span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-gray-900">
-                  {language === "en" ? "Foundation" : "Fundación"}
+                  {tr({ en: "Foundation", es: "Fundación" }, language)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "INSARAG was created within the UN's humanitarian coordination framework — specifically under OCHA in Geneva — to bring together international USAR teams and build a shared operational basis for future deployments."
-                    : "INSARAG fue creado dentro del marco de coordinación humanitaria de la ONU — específicamente bajo OCHA en Ginebra — para reunir a los equipos internacionales de USAR y construir una base operativa común para futuras operaciones."}
+                  {tr({ en: "INSARAG was created within the UN's humanitarian coordination framework — specifically under OCHA in Geneva — to bring together international USAR teams and build a shared operational basis for future deployments.", es: "INSARAG fue creado dentro del marco de coordinación humanitaria de la ONU — específicamente bajo OCHA en Ginebra — para reunir a los equipos internacionales de USAR y construir una base operativa común para futuras operaciones." }, language)}
                 </p>
               </div>
             </div>
@@ -348,12 +314,10 @@ export default async function HomePage({
                   <span className="text-sm font-bold text-[#1a6fa3]">2002</span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-gray-900">
-                  {language === "en" ? "UN Resolution 57/150" : "Resolución ONU 57/150"}
+                  {tr({ en: "UN Resolution 57/150", es: "Resolución ONU 57/150" }, language)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "INSARAG played a key role in the creation of UN General Assembly Resolution 57/150 on \"Strengthening the Effectiveness and Coordination of International USAR Assistance\" — a milestone widely considered to underpin the group's progress over the past two decades."
-                    : "INSARAG desempeñó un papel clave en la creación de la Resolución 57/150 de la Asamblea General de la ONU sobre \"Fortalecimiento de la eficacia y coordinación de la asistencia internacional de USAR\" — un hito que se considera ampliamente como la base del progreso del grupo en las últimas dos décadas."}
+                  {tr({ en: "INSARAG played a key role in the creation of UN General Assembly Resolution 57/150 on \"Strengthening the Effectiveness and Coordination of International USAR Assistance\" — a milestone widely considered to underpin the group's progress over the past two decades.", es: "INSARAG desempeñó un papel clave en la creación de la Resolución 57/150 de la Asamblea General de la ONU sobre \"Fortalecimiento de la eficacia y coordinación de la asistencia internacional de USAR\" — un hito que se considera ampliamente como la base del progreso del grupo en las últimas dos décadas." }, language)}
                 </p>
               </div>
             </div>
@@ -368,15 +332,13 @@ export default async function HomePage({
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                   </div>
-                  <span className="text-sm font-bold text-orange-500">Guidelines</span>
+                  <span className="text-sm font-bold text-orange-500">{tr({ en: "Guidelines", es: "Directrices" }, language)}</span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-gray-900">
-                  {language === "en" ? "INSARAG Guidelines" : "Directrices INSARAG"}
+                  {tr({ en: "INSARAG Guidelines", es: "Directrices INSARAG" }, language)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {language === "en"
-                    ? "A living document that captures the practical agreements reached between international USAR teams. It outlines the principles and protocols that teams follow to work together effectively during actual disaster response operations."
-                    : "Un documento vivo que recoge los acuerdos prácticos alcanzados entre los equipos internacionales de USAR. Describe los principios y protocolos que los equipos siguen para trabajar juntos de manera efectiva durante las operaciones de respuesta a desastres reales."}
+                  {tr({ en: "A living document that captures the practical agreements reached between international USAR teams. It outlines the principles and protocols that teams follow to work together effectively during actual disaster response operations.", es: "Un documento vivo que recoge los acuerdos prácticos alcanzados entre los equipos internacionales de USAR. Describe los principios y protocolos que los equipos siguen para trabajar juntos de manera efectiva durante las operaciones de respuesta a desastres reales." }, language)}
                 </p>
               </div>
             </div>
@@ -392,7 +354,7 @@ export default async function HomePage({
               </div>
               <div className="mt-3 text-4xl font-bold text-gray-900">30+</div>
               <div className="mt-1 text-sm text-gray-500">
-                {language === "en" ? "Years of Excellence" : "Años de Excelencia"}
+                {tr({ en: "Years of Excellence", es: "Años de Excelencia" }, language)}
               </div>
             </div>
 
@@ -404,7 +366,7 @@ export default async function HomePage({
               </div>
               <div className="mt-3 text-4xl font-bold text-gray-900">90+</div>
               <div className="mt-1 text-sm text-gray-500">
-                {language === "en" ? "Member Teams" : "Equipos Miembro"}
+                {tr({ en: "Member Teams", es: "Equipos Miembro" }, language)}
               </div>
             </div>
 
@@ -416,7 +378,7 @@ export default async function HomePage({
               </div>
               <div className="mt-3 text-4xl font-bold text-gray-900">75</div>
               <div className="mt-1 text-sm text-gray-500">
-                {language === "en" ? "Countries" : "Países"}
+                {tr({ en: "Countries", es: "Países" }, language)}
               </div>
             </div>
 

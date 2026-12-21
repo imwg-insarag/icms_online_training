@@ -1,12 +1,14 @@
 // src/components/modules/SlideRenderer.tsx
 'use client';
+import { tr } from '@/lib/i18n/core';
+import type { Language, LocalizedText } from '@/lib/i18n/core';
 
 import { useState, useRef, useEffect, type ReactNode } from 'react';
 import type { ContentBlock, SlideLayout } from '@/lib/types/slides';
 import { useContainedImageMarkers } from '@/hooks/useContainedImageMarkers';
 import { useImageAspectRatio } from '@/hooks/useImageAspectRatio';
 
-type Lang = 'en' | 'es';
+type Lang = Language;
 
 interface Props {
   content: ContentBlock[];
@@ -52,10 +54,10 @@ function renderRichText(text: string): ReactNode {
 }
 
 // Localize helper
-function loc(field: { en: string; es: string } | string | null | undefined, lang: Lang): string {
+function loc(field: LocalizedText | string | null | undefined, lang: Lang): string {
   if (!field) return '';
   if (typeof field === 'string') return field;
-  return field[lang] || field['en'] || '';
+  return tr(field as any, lang);
 }
 
 export default function SlideRenderer({ content: rawContent, layout, language }: Props) {
@@ -585,8 +587,8 @@ interface HotspotSpot {
   id: number;
   x: number;
   y: number;
-  title: { en: string; es: string };
-  text:  { en: string; es: string };
+  title: LocalizedText;
+  text:  LocalizedText;
 }
 
 function HotspotMedia({
@@ -697,10 +699,10 @@ function HotspotMedia({
                 </svg>
               </div>
               <p className="text-sm font-medium text-gray-400">
-                {lang === 'es' ? 'Toca un marcador' : 'Tap a marker'}
+                {tr({ en: 'Tap a marker', es: 'Toca un marcador' }, lang)}
               </p>
               <p className="text-xs text-gray-300 mt-1">
-                {lang === 'es' ? 'para ver más información' : 'to see more information'}
+                {tr({ en: 'to see more information', es: 'para ver más información' }, lang)}
               </p>
             </div>
           )}

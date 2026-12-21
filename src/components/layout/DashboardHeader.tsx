@@ -1,5 +1,7 @@
 // src/components/layout/DashboardHeader.tsx
 'use client';
+import { localizeDict } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
@@ -12,7 +14,7 @@ interface DashboardHeaderProps {
   userName: string;
   userEmail: string;
   userAvatar?: string | null;
-  language: 'en' | 'es';
+  language: Language;
   userId?: string;
   userRole?: 'student' | 'instructor' | 'admin';
 }
@@ -50,7 +52,7 @@ export default function DashboardHeader({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const t = translations[language];
+  const t = localizeDict(translations, language);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {

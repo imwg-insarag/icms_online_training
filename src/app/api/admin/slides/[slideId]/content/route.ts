@@ -2,8 +2,10 @@
 // GET: return slide content blocks
 // PATCH: add or replace a media block in the slide content array
 // DELETE: permanently remove the slide
+import type { LocalizedText } from '@/lib/i18n/core';
 
 import { NextRequest, NextResponse } from 'next/server'
+import { mergeLocalized } from '@/lib/i18n/core'
 import { createClient } from '@/lib/supabase/server'
 import type { ContentBlock } from '@/lib/types/slides'
 
@@ -73,7 +75,7 @@ export async function PATCH(
     block?: ContentBlock
     index?: number
     content?: ContentBlock[]
-    title?: { en: string; es: string }
+    title?: LocalizedText
   }
 
   if (body.action === 'update_title') {
@@ -81,9 +83,16 @@ export async function PATCH(
       return NextResponse.json({ error: 'Invalid title' }, { status: 400 })
     }
 
+    const currentTitle = await supabase
+      .from('module_slides')
+      .select('title')
+      .eq('id', params.slideId)
+      .single()
+    const mergedTitle = mergeLocalized((currentTitle.data as { title?: unknown } | null)?.title, body.title)
+
     const titleUpdateResult = await supabase
       .from('module_slides')
-      .update({ title: body.title, updated_at: new Date().toISOString() } as never)
+      .update({ title: mergedTitle, updated_at: new Date().toISOString() } as never)
       .eq('id', params.slideId)
       .select('id')
 
@@ -103,7 +112,7 @@ export async function PATCH(
       )
     }
 
-    return NextResponse.json({ title: body.title })
+    return NextResponse.json({ title: mergedTitle })
   }
 
   const slideResult = await supabase

@@ -4,6 +4,17 @@
 // produce the downloadable PDF. Keeping a single component guarantees the PDF
 // is pixel-identical to what the user sees on screen.
 
+import type { Language } from '@/lib/i18n/core'
+
+// Chromium on the PDF server ships no CJK fonts, so for Chinese/Japanese/Korean
+// certificates the matching Noto Sans face is pulled from Google Fonts (the
+// print route waits for document.fonts.ready before rendering the PDF).
+const CJK_FONTS: Partial<Record<Language, string>> = {
+  zh: 'Noto Sans SC',
+  ja: 'Noto Sans JP',
+  ko: 'Noto Sans KR',
+}
+
 const BLUE      = '#0B4A7C'
 const BLUE_LT   = '#7AC8E8'
 const TEXT_DARK = '#111827'
@@ -21,24 +32,33 @@ export interface CertificateSheetProps {
   line1:          string
   recLine:        string
   conf:           string
+  lang?:          Language
 }
 
 export default function CertificateSheet({
   fullName, courseText, formattedDate, certNo, signatureUrl,
-  line1, recLine, conf,
+  line1, recLine, conf, lang = 'en',
 }: CertificateSheetProps) {
+  const cjkFont = CJK_FONTS[lang]
   const container: React.CSSProperties = {
     width: CERT_WIDTH,
     height: CERT_HEIGHT,
     position: 'relative',
     backgroundColor: '#fff',
-    fontFamily: 'var(--font-roboto), "Helvetica Neue", Arial, sans-serif',
+    fontFamily: `var(--font-roboto), ${cjkFont ? `"${cjkFont}", ` : ''}"Helvetica Neue", Arial, sans-serif`,
     overflow: 'hidden',
     flexShrink: 0,
   }
 
   return (
-    <div style={container}>
+    <div style={container} lang={lang}>
+      {cjkFont && (
+        // eslint-disable-next-line @next/next/no-css-tags
+        <link
+          rel="stylesheet"
+          href={`https://fonts.googleapis.com/css2?family=${cjkFont.replace(/ /g, '+')}:wght@300;400;700&display=block`}
+        />
+      )}
 
       {/* Outer border */}
       <div style={{ position: 'absolute', inset: 12, border: `2.5px solid ${BLUE}`, pointerEvents: 'none', zIndex: 5 }} />

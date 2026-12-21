@@ -1,11 +1,13 @@
 // src/app/certificates/page.tsx
+import { localizeDict, tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient, getAuthUser } from '@/lib/supabase/server'
 import { getCurrentLanguage } from '@/lib/i18n/language'
 
-type Lang = 'en' | 'es'
+type Lang = Language;
 
 interface LT {
   en: string
@@ -15,10 +17,10 @@ interface LT {
 function loc(t: LT | string | null | undefined, l: Lang): string {
   if (!t) return ''
   if (typeof t === 'string') return t
-  return t[l] || t.en || ''
+  return tr(t as any, l)
 }
 
-const i18n: Record<Lang, any> = {
+const i18n: { en: any } & Partial<Record<Lang, any>> = {
   en: {
     title:           'My Certificates',
     subtitle:        'Certificates earned from completed courses',
@@ -52,7 +54,7 @@ export default async function CertificatesPage() {
   if (!user) redirect('/auth?tab=signin&redirectTo=/certificates')
 
   const language: Lang = (await getCurrentLanguage()) as Lang
-  const t = i18n[language]
+  const t = localizeDict(i18n, language);
 
   const { data: enrollments } = await supabase
     .from('course_enrollments')
@@ -122,7 +124,7 @@ export default async function CertificatesPage() {
             {certs.map((cert) => {
               const dateStr = cert.completedAt
                 ? new Date(cert.completedAt).toLocaleDateString(
-                    language === 'es' ? 'es-ES' : 'en-US',
+                    tr({ en: 'en-US', es: 'es-ES' }, language),
                     { year: 'numeric', month: 'long', day: 'numeric' },
                   )
                 : ''

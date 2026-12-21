@@ -1,4 +1,6 @@
 'use client'
+import { LANGUAGES, LANGUAGE_META } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
@@ -20,7 +22,7 @@ type ProfileData = {
   years_experience: string
   phone: string
   timezone: string
-  preferred_language: 'en' | 'es'
+  preferred_language: Language
   email_notifications: boolean
   notify_new_courses: boolean
 }
@@ -445,11 +447,12 @@ export default function ProfileEditClient() {
                 <select
                   required
                   value={profileData.preferred_language}
-                  onChange={(e) => setProfileData({ ...profileData, preferred_language: e.target.value as 'en' | 'es' })}
+                  onChange={(e) => setProfileData({ ...profileData, preferred_language: e.target.value as Language })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="en">English</option>
-                  <option value="es">Español</option>
+{LANGUAGES.map((code) => (
+                    <option key={code} value={code}>{LANGUAGE_META[code].nativeName}</option>
+                  ))}
                 </select>
               </div>
 

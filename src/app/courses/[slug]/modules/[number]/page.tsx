@@ -1,4 +1,5 @@
 // src/app/courses/[slug]/modules/[number]/page.tsx
+import type { Language } from '@/lib/i18n/core';
 
 import { redirect } from 'next/navigation'
 import { createClient, getAuthUser } from '@/lib/supabase/server'
@@ -8,7 +9,7 @@ import type { Slide } from '@/lib/types/slides'
 
 /* ───────────────── TYPES ───────────────── */
 
-type Lang = 'en' | 'es'
+type Lang = Language;
 
 interface LocalizedField {
   en: string

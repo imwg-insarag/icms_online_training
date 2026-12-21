@@ -1,4 +1,5 @@
 // src/app/dashboard/layout.tsx
+import type { Language } from '@/lib/i18n/core';
 import { ReactNode } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient, getAuthUser } from '@/lib/supabase/server'
@@ -48,7 +49,7 @@ export default async function DashboardLayout({
         userName={userName}
         userEmail={userEmail}
         userAvatar={profile?.avatar_url}
-        language={language as 'en' | 'es'}
+        language={language as Language}
         userId={user.id}
         userRole={profile?.user_role || 'student'}
       />

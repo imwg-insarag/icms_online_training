@@ -1,17 +1,19 @@
 // src/components/modules/QuizClient.tsx
 'use client';
+import { localizeDict, tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useTransition, useRef, useEffect } from 'react';
 import { submitQuiz } from '@/lib/actions/quiz';
 import type { QuizClientQuestion, QuizResult, QuestionResult } from '@/lib/types/quiz';
 import type { LocalizedText } from '@/lib/types/courses';
 
-type Lang = 'en' | 'es';
+type Lang = Language;
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TRANSLATIONS
 // ═══════════════════════════════════════════════════════════════════════════════
-const i18n: Record<Lang, Record<string, string>> = {
+const i18n: { en: Record<string, string> } & Partial<Record<Lang, Record<string, string>>> = {
   en: {
     backToModule: '← Back to Module',
     quizTitle: 'Module Quiz',
@@ -116,7 +118,7 @@ const i18n: Record<Lang, Record<string, string>> = {
 function loc(text: LocalizedText | null | undefined, lang: Lang): string {
   if (!text) return '';
   if (typeof text === 'string') return text;
-  return (text as any)[lang] || (text as any).en || '';
+  return tr(text as any, lang);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -160,7 +162,7 @@ export default function QuizClient({
   isLastModule,
   language,
 }: Props) {
-  const t = i18n[language];
+  const t = localizeDict(i18n, language);
   const [phase, setPhase] = useState<Phase>('intro');
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});

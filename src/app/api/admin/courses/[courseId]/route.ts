@@ -3,6 +3,7 @@
 // text, separate from any module or slide). Admin-gated.
 
 import { NextRequest, NextResponse } from 'next/server'
+import { mergeLocalized } from '@/lib/i18n/core'
 import { createClient } from '@/lib/supabase/server'
 
 type AdminProfile = {
@@ -62,6 +63,17 @@ export async function PATCH(
 
   if (Object.keys(update).length === 0) {
     return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
+  }
+
+  // Keep pt/tr/zh/ja/ko/ru translations when the admin edits en/es.
+  const current = await supabase
+    .from('courses')
+    .select('description, learning_outcomes')
+    .eq('id', params.courseId)
+    .single()
+  const stored = (current.data ?? {}) as Record<string, unknown>
+  for (const key of Object.keys(update)) {
+    update[key] = mergeLocalized(stored[key], update[key] as Record<string, unknown>)
   }
 
   const updateResult = await supabase
