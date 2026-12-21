@@ -2,11 +2,12 @@
 // Shared source of truth for the ICMS manuals — used by both the landing
 // page section (IcmsManualsSection) and the header's dropdown menu
 // (IcmsManualsDropdown), so a new manual only needs to be added in one place.
+import type { LocalizedText } from '@/lib/i18n/core';
 
 export interface IcmsManual {
   id: string;
-  title: { en: string; es: string };
-  description: { en: string; es: string };
+  title: LocalizedText;
+  description: LocalizedText;
   href: string;
   fileSize?: string;
 }

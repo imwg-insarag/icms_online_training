@@ -3,6 +3,7 @@
 // JSON array (used by the admin panel's "Import Slides" action so content
 // can be loaded without hand-typing every block).
 // Requires admin role.
+import type { LocalizedText } from '@/lib/i18n/core';
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -14,7 +15,7 @@ type AdminProfile = {
   user_role: string | null
 }
 
-type LocalizedField = { en: string; es: string }
+type LocalizedField = LocalizedText
 
 type ImportSlide = {
   title?: Partial<LocalizedField>

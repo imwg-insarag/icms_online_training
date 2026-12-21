@@ -1,4 +1,6 @@
 // src/lib/types/slides.ts
+import { tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 export type SlideLayout = 'media_center' | 'text_only' | 'title_hero';
 
@@ -110,9 +112,9 @@ export interface Slide {
 
 export function localize(
   field: LocalizedField | string | null | undefined,
-  lang: 'en' | 'es'
+  lang: Language
 ): string {
   if (!field) return '';
   if (typeof field === 'string') return field;
-  return field[lang] || field['en'] || '';
+  return tr(field as any, lang);
 }

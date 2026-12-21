@@ -3,6 +3,7 @@
 // array (mirrors /api/admin/slides/bulk-import). Course-level, not tied to
 // a single module — each question can optionally carry a `source_module`
 // number for traceability. Requires admin role.
+import type { LocalizedText } from '@/lib/i18n/core';
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
@@ -13,7 +14,7 @@ type AdminProfile = {
   user_role: string | null
 }
 
-type LocalizedField = { en: string; es: string }
+type LocalizedField = LocalizedText
 
 type ImportOption = { id: string; text: LocalizedField }
 

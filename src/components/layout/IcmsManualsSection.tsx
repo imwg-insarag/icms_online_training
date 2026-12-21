@@ -1,9 +1,11 @@
 // src/components/layout/IcmsManualsSection.tsx
 // Landing page section linking to official ICMS reference documentation.
+import { tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { icmsManuals as manuals } from '@/lib/data/icmsManuals';
 
-type Lang = 'en' | 'es';
+type Lang = Language;
 
 export default function IcmsManualsSection({ language }: { language: Lang }) {
   return (
@@ -17,15 +19,13 @@ export default function IcmsManualsSection({ language }: { language: Lang }) {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white/80">
-            {language === 'en' ? 'Official Documentation' : 'Documentación Oficial'}
+            {tr({ en: 'Official Documentation', es: 'Documentación Oficial' }, language)}
           </span>
           <h2 className="mt-3 text-2xl font-bold text-white md:text-3xl">
-            {language === 'en' ? 'ICMS Manuals & Resources' : 'Manuales y Recursos del ICMS'}
+            {tr({ en: 'ICMS Manuals & Resources', es: 'Manuales y Recursos del ICMS' }, language)}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-white/80">
-            {language === 'en'
-              ? 'Official reference documentation for ICMS3.0 operations, covering field, team, and coordination-level functions.'
-              : 'Documentación de referencia oficial para las operaciones del ICMS3.0, que abarca las funciones a nivel de campo, equipo y coordinación.'}
+            {tr({ en: 'Official reference documentation for ICMS3.0 operations, covering field, team, and coordination-level functions.', es: 'Documentación de referencia oficial para las operaciones del ICMS3.0, que abarca las funciones a nivel de campo, equipo y coordinación.' }, language)}
           </p>
         </div>
 
@@ -55,11 +55,11 @@ export default function IcmsManualsSection({ language }: { language: Lang }) {
                 </svg>
               </div>
 
-              <h3 className="mt-3 text-base font-bold text-gray-900">{manual.title[language]}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-gray-600">{manual.description[language]}</p>
+              <h3 className="mt-3 text-base font-bold text-gray-900">{tr(manual.title, language)}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-gray-600">{tr(manual.description, language)}</p>
 
               <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B4A7C]">
-                {language === 'en' ? 'Download PDF' : 'Descargar PDF'}
+                {tr({ en: 'Download PDF', es: 'Descargar PDF' }, language)}
                 <svg
                   className="h-3.5 w-3.5 transition group-hover:translate-y-0.5"
                   fill="none"

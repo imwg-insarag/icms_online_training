@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react';
 import { getLanguageFromCookie } from '@/lib/i18n/language-client';
 import type { Language, BilingualText } from '@/lib/types/database';
+import { tr } from '@/lib/i18n/core';
 
 /**
  * Hook to get current language in client components
@@ -43,8 +44,7 @@ export function useTranslation() {
   const language = useLanguage();
   
   const t = (translations: BilingualText | null | undefined): string => {
-    if (!translations) return '';
-    return translations[language] || translations.en || '';
+    return tr(translations, language);
   };
   
   return { language, t };

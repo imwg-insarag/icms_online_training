@@ -6,10 +6,10 @@ Plataforma de treinamento online para o INSARAG Coordination and Management Syst
 
 Este é um projeto **Next.js completo** com:
 
-- ✅ **Next.js 16.1.1** + React 19 + TypeScript
+- ✅ **Next.js 14.2** + React 18 + TypeScript
 - ✅ **Tailwind CSS** para estilização
 - ✅ **Supabase** para autenticação e banco de dados
-- ✅ **Sistema de idiomas** (Inglês/Espanhol) completo
+- ✅ **Sistema de idiomas**: inglês, espanhol, português, turco, chinês, japonês, coreano e russo (ver seção *Idiomas*)
 - ✅ **Componentes prontos** (Header, Footer, LanguageSwitcher)
 - ✅ **Types TypeScript** completos do schema v6.0.0
 - ✅ **Middleware** de autenticação configurado
@@ -378,3 +378,29 @@ Se tudo está funcionando, você tem um projeto Next.js profissional rodando com
 ---
 
 © 2026 INSARAG - International Search and Rescue Advisory Group
+
+
+---
+
+## 🌐 Idiomas
+
+Oito idiomas: `en`, `es`, `pt`, `tr`, `zh`, `ja`, `ko`, `ru` (registro em `src/lib/i18n/core.ts`).
+
+- **Interface**: inglês e espanhol continuam escritos no próprio componente (`{ en, es }`). Os outros
+  idiomas ficam em `src/lib/i18n/locales/<idioma>.json`, com o texto em inglês como chave — um revisor
+  nativo corrige um idioma editando um único arquivo. Texto sem tradução aparece em inglês.
+- **Conteúdo do curso** (página do curso, módulos, slides, questionários e prova final): cada texto no
+  Supabase é um objeto JSONB `{ "en": ..., "es": ..., "pt": ... }`. Em `/admin/translations` o admin
+  baixa todos os textos de um curso em JSON, preenche o campo `current` de cada item e importa de volta.
+  Só o idioma escolhido é gravado. Editar EN/ES no painel de slides não apaga as outras traduções.
+- **Banco**: rode `scripts/add-languages-pt-tr-zh-ja-ko-ru.sql` uma vez para liberar os novos valores
+  em `profiles.preferred_language`.
+- **Certificado**: para zh/ja/ko o PDF carrega a fonte Noto Sans correspondente.
+
+## 🔐 Variáveis de ambiente
+
+| Variável | Uso |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase |
+| `NEXT_PUBLIC_SITE_URL` | URL pública (ex.: `https://www.training.icms3.com`) |
+| `CERTIFICATE_SIGNING_SECRET` | **Obrigatória em produção.** Assina os dados enviados à página `/certificate-print`, que gera o PDF; sem ela o download do certificado falha. Gere com `openssl rand -hex 32`. |

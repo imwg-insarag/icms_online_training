@@ -2,6 +2,8 @@
 // Shared server-side lookup for certificate data — used by both the interactive
 // certificate page and the PDF-generation API route, so eligibility rules and
 // field derivation never drift between the two.
+import type { LocalizedText } from '@/lib/i18n/core';
+import { isLanguage, normalizeLanguage } from '@/lib/i18n/core';
 
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import type { Profile } from '@/lib/types/database'
@@ -18,7 +20,7 @@ type EnrollmentRow = {
 }
 
 export interface CertificateData {
-  courseTitle:    { en: string; es: string }
+  courseTitle:    LocalizedText
   courseSlug:     string
   fullName:       string
   completionDate: string
@@ -64,9 +66,8 @@ export async function getCertificateData(
     .single<Pick<Profile, 'first_name' | 'last_name' | 'email' | 'preferred_language'>>()
 
   const language: Lang =
-    langOverride === 'es' ? 'es'
-    : langOverride === 'en' ? 'en'
-    : (profile?.preferred_language as Lang) ?? 'en'
+    isLanguage(langOverride) ? langOverride
+    : normalizeLanguage(profile?.preferred_language)
 
   const firstName = profile?.first_name || (user.user_metadata?.first_name as string) || ''
   const lastName  = profile?.last_name  || (user.user_metadata?.last_name  as string) || ''

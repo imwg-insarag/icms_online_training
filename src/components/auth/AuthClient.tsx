@@ -1,13 +1,16 @@
 // src/components/auth/AuthClient.tsx
 'use client';
+import { LANGUAGES, LANGUAGE_META, isLanguage, localizeDict, tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useTransition, useEffect, useCallback } from 'react';
+import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import Image from 'next/image';
 import Link from 'next/link';
 import { createBrowserClient } from '@supabase/ssr';
 
 type Tab = 'signin' | 'signup';
-type Lang = 'en' | 'es';
+type Lang = Language;
 
 interface AuthClientProps {
   initialTab?: Tab;
@@ -17,7 +20,7 @@ interface AuthClientProps {
 // ═══════════════════════════════════════════════════════════════════════════════
 // TRANSLATIONS
 // ═══════════════════════════════════════════════════════════════════════════════
-const i18n: Record<Lang, Record<string, string>> = {
+const i18n: { en: Record<string, string> } & Partial<Record<Lang, Record<string, string>>> = {
   en: {
     platformTitle: 'INSARAG Online Training Platform',
     signIn: 'Sign In',
@@ -156,11 +159,11 @@ export default function AuthClient({
   redirectTo = '/dashboard',
 }: AuthClientProps) {
   const [lang, setLang] = useState<Lang>('en');
-  const t = i18n[lang];
+  const t = localizeDict(i18n, lang);
 
   useEffect(() => {
-    const match = document.cookie.match(/user_language=(en|es)/);
-    if (match) setLang(match[1] as Lang);
+    const match = document.cookie.match(/user_language=(\w+)/);
+    if (match && isLanguage(match[1])) setLang(match[1]);
   }, []);
 
   const switchLanguage = useCallback((newLang: Lang) => {
@@ -371,26 +374,7 @@ export default function AuthClient({
           <p className="mt-3 text-sm font-medium text-blue-200">{t.platformTitle}</p>
 
           <div className="mt-4 flex items-center justify-center gap-3">
-            {(['en', 'es'] as Lang[]).map((l) => (
-              <button
-                key={l}
-                onClick={() => switchLanguage(l)}
-                className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  lang === l
-                    ? 'border-white/40 bg-white/15 text-white shadow-sm'
-                    : 'border-white/10 bg-white/5 text-white/50 hover:bg-white/10 hover:text-white'
-                }`}
-              >
-                <Image
-                  src={l === 'en' ? '/flag-gb.svg' : '/flag-es.svg'}
-                  alt={l.toUpperCase()}
-                  width={20}
-                  height={14}
-                  className="rounded-sm"
-                />
-                {l.toUpperCase()}
-              </button>
-            ))}
+            <LanguageSwitcher currentLanguage={lang} variant="light" onSelect={switchLanguage} />
           </div>
         </div>
 
@@ -481,9 +465,9 @@ export default function AuthClient({
                 <div className="col-span-3">
                   <label className="mb-1 block text-xs font-medium text-gray-700">{t.titleLabel} *</label>
                   <select value={signUpData.title} onChange={(e) => set('title', e.target.value)} disabled={isPending} className={inputCls}>
-                    <option value="mr">{lang === 'es' ? 'Sr.' : 'Mr.'}</option>
-                    <option value="mrs">{lang === 'es' ? 'Sra.' : 'Mrs.'}</option>
-                    <option value="ms">{lang === 'es' ? 'Srta.' : 'Ms.'}</option>
+                    <option value="mr">{tr({ en: 'Mr.', es: 'Sr.' }, lang)}</option>
+                    <option value="mrs">{tr({ en: 'Mrs.', es: 'Sra.' }, lang)}</option>
+                    <option value="ms">{tr({ en: 'Ms.', es: 'Srta.' }, lang)}</option>
                   </select>
                 </div>
                 <div className="col-span-4">
@@ -581,8 +565,9 @@ export default function AuthClient({
                 <div>
                   <label className="mb-1 block text-xs font-medium text-gray-700">{t.language}</label>
                   <select value={lang} onChange={(e) => switchLanguage(e.target.value as Lang)} disabled={isPending} className={inputCls}>
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
+{LANGUAGES.map((code) => (
+                      <option key={code} value={code}>{LANGUAGE_META[code].nativeName}</option>
+                    ))}
                   </select>
                 </div>
               </div>

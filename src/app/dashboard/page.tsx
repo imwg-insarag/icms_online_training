@@ -1,4 +1,5 @@
 // src/app/dashboard/page.tsx
+import type { Language } from '@/lib/i18n/core';
 import { createClient, getAuthUser } from '@/lib/supabase/server'
 import { getCurrentLanguage } from '@/lib/i18n/language'
 import { redirect } from 'next/navigation'
@@ -24,7 +25,7 @@ export const metadata = {
 
 export default async function DashboardPage() {
   const supabase = createClient()
-  const language = (await getCurrentLanguage()) as 'en' | 'es'
+  const language = (await getCurrentLanguage()) as Language
 
   const user = await getAuthUser(supabase)
 

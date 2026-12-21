@@ -1,4 +1,5 @@
 // src/app/courses/[slug]/modules/[number]/quiz/page.tsx
+import type { Language } from '@/lib/i18n/core';
 import { notFound, redirect } from 'next/navigation'
 import { createClient, getAuthUser } from '@/lib/supabase/server'
 import { getCurrentLanguage } from '@/lib/i18n/language'
@@ -54,7 +55,7 @@ export default async function QuizPage({ params }: Props) {
   const { slug, number } = params
   const moduleNumber = parseInt(number, 10)
   const supabase = createClient()
-  const language = (await getCurrentLanguage()) as 'en' | 'es'
+  const language = (await getCurrentLanguage()) as Language
 
   const user = await getAuthUser(supabase)
 

@@ -1,5 +1,6 @@
 // src/components/courses/FinalExamClient.tsx
 'use client';
+import { localizeDict, tr } from '@/lib/i18n/core';
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ const i18n = {
     title: 'Final Exam',
     subtitle: 'ICMS3.0 Certification Exam',
     description:
-      'This exam covers all 10 modules of the ICMS3.0 training course. You must score at least {score}% to pass and earn your certificate.',
+      'This exam covers all modules of the ICMS3.0 training course. You must score at least {score}% to pass and earn your certificate.',
     questions: 'Questions',
     passingLabel: 'Passing',
     attemptsLabel: 'Remaining',
@@ -58,7 +59,7 @@ const i18n = {
     failed: 'Failed',
     examRules: 'Exam Rules',
     rule1: 'All questions are multiple choice with one correct answer.',
-    rule2: 'Questions cover material from all 10 training modules.',
+    rule2: 'Questions cover material from all training modules.',
     rule3: 'You can navigate between questions before submitting.',
     rule4: 'Your answers are final once you submit the exam.',
     attemptsUsed: '{u} of {m} attempts used',
@@ -68,7 +69,7 @@ const i18n = {
     title: 'Examen Final',
     subtitle: 'Examen de Certificación ICMS3.0',
     description:
-      'Este examen cubre los 10 módulos del curso ICMS3.0. Debes obtener al menos {score}% para aprobar y obtener tu certificado.',
+      'Este examen cubre todos los módulos del curso ICMS3.0. Debes obtener al menos {score}% para aprobar y obtener tu certificado.',
     questions: 'Preguntas',
     passingLabel: 'Mínimo',
     attemptsLabel: 'Restantes',
@@ -107,7 +108,7 @@ const i18n = {
     failed: 'Reprobado',
     examRules: 'Reglas del Examen',
     rule1: 'Todas las preguntas son de opción múltiple con una respuesta correcta.',
-    rule2: 'Las preguntas cubren material de los 10 módulos de capacitación.',
+    rule2: 'Las preguntas cubren material de todos los módulos de capacitación.',
     rule3: 'Puedes navegar entre preguntas antes de enviar.',
     rule4: 'Tus respuestas son definitivas una vez que envíes el examen.',
     attemptsUsed: '{u} de {m} intentos usados',
@@ -121,7 +122,7 @@ const i18n = {
 function loc(text: LocalizedText | null | undefined, lang: Lang): string {
   if (!text) return '';
   if (typeof text === 'string') return text;
-  return (text as any)[lang] || (text as any).en || '';
+  return tr(text as any, lang);
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -169,7 +170,7 @@ export default function FinalExamClient({
   previousAttempts,
   language,
 }: Props) {
-  const t = i18n[language];
+  const t = localizeDict(i18n, language);
   const totalQ = questions.length;
 
   const [phase, setPhase] = useState<Phase>('intro');
@@ -345,9 +346,7 @@ export default function FinalExamClient({
               <div className="mt-6 text-center">
                 {totalQ === 0 ? (
                   <p className="text-sm font-medium text-amber-600">
-                    {language === 'en'
-                      ? 'This exam is not available yet. Please check back later.'
-                      : 'Este examen aún no está disponible. Vuelve a intentarlo más tarde.'}
+                    {tr({ en: 'This exam is not available yet. Please check back later.', es: 'Este examen aún no está disponible. Vuelve a intentarlo más tarde.' }, language)}
                   </p>
                 ) : canAttempt ? (
                   <button
@@ -405,9 +404,7 @@ export default function FinalExamClient({
         <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
           <div className="mx-auto max-w-2xl px-4 py-14 text-center sm:px-6">
             <p className="text-sm font-medium text-red-600">
-              {language === 'en'
-                ? 'This exam could not be loaded. Please go back and try again.'
-                : 'No se pudo cargar este examen. Vuelve atrás e inténtalo de nuevo.'}
+              {tr({ en: 'This exam could not be loaded. Please go back and try again.', es: 'No se pudo cargar este examen. Vuelve atrás e inténtalo de nuevo.' }, language)}
             </p>
             <Link
               href={`/courses/${course.slug}`}
