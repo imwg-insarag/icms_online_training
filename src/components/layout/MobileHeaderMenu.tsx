@@ -1,4 +1,6 @@
 'use client';
+import { tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 // src/components/layout/MobileHeaderMenu.tsx
 // Hamburger toggle for the header's secondary controls (Trainings dropdown,
@@ -11,7 +13,7 @@ import IcmsManualsDropdown from './IcmsManualsDropdown';
 import LanguageSwitcher from './LanguageSwitcher';
 
 interface MobileHeaderMenuProps {
-  language: 'en' | 'es';
+  language: Language;
   userId?: string;
   isLoggedIn?: boolean;
   logoutLabel?: string;
@@ -27,7 +29,7 @@ export default function MobileHeaderMenu({ language, userId, isLoggedIn, logoutL
         onClick={() => setIsOpen((v) => !v)}
         className="rounded-lg p-2 text-[#0B4A7C] transition hover:bg-blue-50"
         aria-expanded={isOpen}
-        aria-label={language === 'en' ? 'Open menu' : 'Abrir menú'}
+        aria-label={tr({ en: 'Open menu', es: 'Abrir menú' }, language)}
       >
         {isOpen ? (
           <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

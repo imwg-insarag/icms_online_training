@@ -1,4 +1,5 @@
 // src/app/courses/[slug]/final-exam/page.tsx
+import type { Language } from '@/lib/i18n/core';
 
 import { redirect } from 'next/navigation'
 import { createClient, getAuthUser } from '@/lib/supabase/server'
@@ -7,7 +8,7 @@ import FinalExamClient from '@/components/courses/FinalExamClient'
 import type { Course } from '@/lib/types/courses'
 import type { FinalExamClientQuestion } from '@/lib/types/finalExam'
 
-type Lang = 'en' | 'es'
+type Lang = Language;
 
 /**
  * Tipagem LOCAL do enrollment exatamente como vem do SELECT abaixo.

@@ -1,6 +1,7 @@
 // src/app/courses/[slug]/certificate/page.tsx
 
 import { redirect } from 'next/navigation'
+import { isLanguage } from '@/lib/i18n/core';
 import { createClient, getAuthUser } from '@/lib/supabase/server'
 import { getCurrentLanguage } from '@/lib/i18n/language'
 import { getCertificateData } from '@/lib/certificate/data'
@@ -30,9 +31,7 @@ export default async function CertificatePage({
   // 2. cookie via getCurrentLanguage() (reflects what the navbar switcher set)
   // 3. profile.preferred_language (DB fallback, handled inside getCertificateData)
   const cookieLang = await getCurrentLanguage()
-  const langOverride = searchParams.lang === 'es' || searchParams.lang === 'en'
-    ? searchParams.lang
-    : cookieLang
+  const langOverride = isLanguage(searchParams.lang) ? searchParams.lang : cookieLang
 
   const cert = await getCertificateData(supabase, user, slug, langOverride)
 

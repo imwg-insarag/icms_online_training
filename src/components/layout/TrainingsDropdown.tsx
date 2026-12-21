@@ -1,4 +1,6 @@
 'use client';
+import { tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
@@ -18,7 +20,7 @@ interface Training {
 }
 
 interface TrainingsDropdownProps {
-  language: 'en' | 'es';
+  language: Language;
 }
 
 // Lista de treinamentos disponíveis
@@ -92,7 +94,7 @@ export default function TrainingsDropdown({ language }: TrainingsDropdownProps) 
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
-        <span>{language === 'en' ? 'Training' : 'Capacitaciones'}</span>
+        <span>{tr({ en: 'Training', es: 'Capacitaciones' }, language)}</span>
         <svg
           className={`h-5 w-5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
@@ -110,7 +112,7 @@ export default function TrainingsDropdown({ language }: TrainingsDropdownProps) 
             {/* Header do dropdown */}
             <div className="border-b border-gray-100 px-3 py-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-                {language === 'en' ? 'Available Training' : 'Capacitaciones Disponibles'}
+                {tr({ en: 'Available Training', es: 'Capacitaciones Disponibles' }, language)}
               </p>
             </div>
 
@@ -134,10 +136,10 @@ export default function TrainingsDropdown({ language }: TrainingsDropdownProps) 
                       {/* Conteúdo */}
                       <div className="flex-1">
                         <h3 className="text-sm font-semibold text-gray-900">
-                          {training.title[language]}
+                          {tr(training.title, language)}
                         </h3>
                         <p className="mt-0.5 text-xs text-gray-600">
-                          {training.description[language]}
+                          {tr(training.description, language)}
                         </p>
                       </div>
 
@@ -158,10 +160,10 @@ export default function TrainingsDropdown({ language }: TrainingsDropdownProps) 
                       {/* Conteúdo */}
                       <div className="flex-1">
                         <h3 className="text-sm font-semibold text-gray-500">
-                          {training.title[language]}
+                          {tr(training.title, language)}
                         </h3>
                         <p className="mt-0.5 text-xs text-gray-500">
-                          {language === 'en' ? 'Coming Soon' : 'Próximamente'}
+                          {tr({ en: 'Coming Soon', es: 'Próximamente' }, language)}
                         </p>
                       </div>
                     </div>
@@ -177,7 +179,7 @@ export default function TrainingsDropdown({ language }: TrainingsDropdownProps) 
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-lg p-2 text-xs font-medium text-blue-600 transition hover:bg-blue-50"
               >
-                {language === 'en' ? 'View All Courses' : 'Ver Todos los Cursos'}
+                {tr({ en: 'View All Courses', es: 'Ver Todos los Cursos' }, language)}
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>

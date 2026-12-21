@@ -1,17 +1,16 @@
 // src/components/courses/CertificateClient.tsx
 'use client'
+import type { Language, LocalizedText } from '@/lib/i18n/core';
+import { tr, fill, localeFor } from '@/lib/i18n/core';
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import CertificateSheet, { CERT_WIDTH, CERT_HEIGHT } from './CertificateSheet'
 
-type Lang = 'en' | 'es'
-interface LocalizedText { en: string; es: string }
+type Lang = Language;
 
 function loc(f: LocalizedText | string | null | undefined, l: Lang): string {
-  if (!f) return ''
-  if (typeof f === 'string') return f
-  return f[l] || f.en || ''
+  return tr(f, l)
 }
 
 interface Props {
@@ -32,7 +31,6 @@ export default function CertificateClient({
   courseTitle, courseSlug, fullName, completionDate,
   certNumber, language, signatureUrl,
 }: Props) {
-  const isEs = language === 'es'
   const [generating, setGenerating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -61,23 +59,21 @@ export default function CertificateClient({
   }, [])
 
   const formattedDate = new Date(completionDate).toLocaleDateString(
-    isEs ? 'es-ES' : 'en-US',
+    localeFor(language),
     { year: 'numeric', month: 'long', day: 'numeric' }
   )
 
   const T = {
-    line1:      isEs ? 'Este Certificado es otorgado a'                               : 'This Certificate is awarded to',
-    recLine:    isEs ? 'en reconocimiento por la exitosa finalización del Curso en el' : 'in recognition of the successful completion of the online course on the',
-    conf:       isEs ? 'de conformidad con la Metodología y las Directrices de INSARAG e ICMS.' : 'in accordance with INSARAG and ICMS Methodology and Guidelines.',
-    certNo:     isEs ? `Certificado N.º: ${certNumber}` : `Certificate No.: ${certNumber}`,
-    myCerts:    isEs ? 'Mis Certificados' : 'My Certificates',
-    back:       isEs ? 'Volver al Curso'  : 'Back to Course',
-    download:   isEs ? 'Descargar PDF'    : 'Download PDF',
-    generating: isEs ? 'Generando PDF...' : 'Generating PDF...',
-    hint:       isEs
-      ? 'El PDF descargado es idéntico a la vista previa que se muestra abajo.'
-      : 'The downloaded PDF is identical to the preview shown below.',
-    errorMsg:   isEs ? 'No se pudo generar el PDF. Inténtalo de nuevo.' : 'Failed to generate the PDF. Please try again.',
+    line1:      tr({ en: 'This Certificate is awarded to', es: 'Este Certificado es otorgado a' }, language),
+    recLine:    tr({ en: 'in recognition of the successful completion of the online course on the', es: 'en reconocimiento por la exitosa finalización del Curso en el' }, language),
+    conf:       tr({ en: 'in accordance with INSARAG and ICMS Methodology and Guidelines.', es: 'de conformidad con la Metodología y las Directrices de INSARAG e ICMS.' }, language),
+    certNo:     fill(tr({ en: 'Certificate No.: {certNumber}', es: 'Certificado N.º: {certNumber}' }, language), { certNumber }),
+    myCerts:    tr({ en: 'My Certificates', es: 'Mis Certificados' }, language),
+    back:       tr({ en: 'Back to Course', es: 'Volver al Curso' }, language),
+    download:   tr({ en: 'Download PDF', es: 'Descargar PDF' }, language),
+    generating: tr({ en: 'Generating PDF...', es: 'Generando PDF...' }, language),
+    hint:       tr({ en: 'The downloaded PDF is identical to the preview shown below.', es: 'El PDF descargado es idéntico a la vista previa que se muestra abajo.' }, language),
+    errorMsg:   tr({ en: 'Failed to generate the PDF. Please try again.', es: 'No se pudo generar el PDF. Inténtalo de nuevo.' }, language),
   }
 
   const courseText = loc(courseTitle, language)
@@ -126,7 +122,7 @@ export default function CertificateClient({
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginBottom: 24 }}>
           <div>
             <h1 style={{ fontSize: 20, fontWeight: 700, color: '#111827', margin: 0 }}>
-              {isEs ? 'Tu Certificado' : 'Your Certificate'}
+              {tr({ en: 'Your Certificate', es: 'Tu Certificado' }, language)}
             </h1>
             <p style={{ fontSize: 12, color: '#9ca3af', margin: '4px 0 0' }}>{T.hint}</p>
             {error && (
@@ -186,6 +182,7 @@ export default function CertificateClient({
               fullName={fullName} courseText={courseText} formattedDate={formattedDate}
               certNo={T.certNo} signatureUrl={signatureUrl} line1={T.line1}
               recLine={T.recLine} conf={T.conf}
+              lang={language}
             />
           </div>
         </div>

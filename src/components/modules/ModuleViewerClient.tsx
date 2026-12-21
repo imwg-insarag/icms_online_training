@@ -1,12 +1,14 @@
 // src/components/modules/ModuleViewerClient.tsx
 'use client';
+import { localizeDict, tr } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useEffect, useLayoutEffect, useCallback, useTransition, useRef } from 'react';
 import { markSlideViewed } from '@/lib/actions/slides';
 import SlideRenderer from './SlideRenderer';
 import type { Slide, ContentBlock } from '@/lib/types/slides';
 
-type Lang = 'en' | 'es';
+type Lang = Language;
 
 interface LocalizedField {
   en: string;
@@ -103,12 +105,12 @@ function loc(field: LocalizedField | null | undefined, lang: Lang): string {
   if (typeof field === 'string') {
     try {
       const p = JSON.parse(field);
-      return p[lang] || p['en'] || '';
+      return tr(p as any, lang);
     } catch {
       return field;
     }
   }
-  return field[lang] || field['en'] || '';
+  return tr(field as any, lang);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -124,7 +126,7 @@ export default function ModuleViewerClient({
   enrollmentId,
   language,
 }: Props) {
-  const t = i18n[language];
+  const t = localizeDict(i18n, language);
   const [isPending, startTransition] = useTransition();
 
   // ─── State ──────────────────────────────────────────────────────────────────

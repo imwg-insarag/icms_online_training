@@ -1,4 +1,5 @@
 // src/app/api/certificates/pdf/route.ts
+import { tr } from '@/lib/i18n/core'
 // Renders the certificate through a real headless Chromium and returns a PDF —
 // pixel-identical to the on-screen preview because it's the exact same
 // CertificateSheet component, rendered by the exact same browser engine.
@@ -8,6 +9,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCertificateData } from '@/lib/certificate/data'
 import { formatCertificateDate } from '@/lib/certificate/text'
 import { launchBrowser } from '@/lib/certificate/browser'
+import { signPrintParams } from '@/lib/certificate/signing'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -34,7 +36,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Certificate not available for this course' }, { status: 403 })
   }
 
-  const courseText = cert.courseTitle[cert.language] || cert.courseTitle.en || ''
+  const courseText = tr(cert.courseTitle, cert.language)
   const formattedDate = formatCertificateDate(cert.completionDate, cert.language)
 
   const printUrl = new URL('/certificate-print', req.nextUrl.origin)
@@ -44,6 +46,7 @@ export async function GET(req: NextRequest) {
   printUrl.searchParams.set('certNumber', cert.certNumber)
   printUrl.searchParams.set('lang', cert.language)
   printUrl.searchParams.set('signatureUrl', cert.signatureUrl)
+  signPrintParams(printUrl)
 
   let browser
   try {
@@ -65,7 +68,7 @@ export async function GET(req: NextRequest) {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/\s+/g, '-')
-      .replace(/[^a-zA-Z0-9-_]/g, '')
+      .replace(/[^a-zA-Z0-9-_]/g, '') || cert.certNumber.replace(/[^a-zA-Z0-9-_]/g, '')
 
     return new NextResponse(Buffer.from(pdfBuffer), {
       headers: {

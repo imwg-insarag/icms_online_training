@@ -1,5 +1,7 @@
 // src/components/dashboard/DashboardClient.tsx
 'use client';
+import { localizeDict } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
@@ -9,7 +11,7 @@ import type { EnrolledCourseData, AvailableCourseData } from '@/lib/types/course
 
 interface DashboardClientProps {
   firstName: string;
-  language: 'en' | 'es';
+  language: Language;
   enrolledCourses: EnrolledCourseData[];
   availableCourses: AvailableCourseData[];
 }
@@ -73,7 +75,7 @@ export default function DashboardClient({
   enrolledCourses,
   availableCourses,
 }: DashboardClientProps) {
-  const labels = t[language];
+  const labels = localizeDict(t, language);
   const [isPending, startTransition] = useTransition();
   const [enrollingCourseId, setEnrollingCourseId] = useState<string | null>(null);
   const [enrollError, setEnrollError] = useState<string | null>(null);
@@ -208,7 +210,7 @@ function EnrolledCourseCard({
   labels,
 }: {
   data: EnrolledCourseData;
-  language: 'en' | 'es';
+  language: Language;
   labels: (typeof t)['en'];
 }) {
   const { enrollment, course, completedModules, totalModules } = data;
@@ -301,7 +303,7 @@ function AvailableCourseCard({
   isPending,
 }: {
   data: AvailableCourseData;
-  language: 'en' | 'es';
+  language: Language;
   labels: (typeof t)['en'];
   onEnroll: (courseId: string) => void;
   isEnrolling: boolean;

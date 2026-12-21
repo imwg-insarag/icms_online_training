@@ -1,5 +1,7 @@
 // src/components/courses/CoursePageClient.tsx
 'use client';
+import { localizeDict } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
@@ -17,9 +19,9 @@ import { getLocalized } from '@/lib/types/courses';
 // ═══════════════════════════════════════════════════════════════════════════════
 // TRANSLATIONS
 // ═══════════════════════════════════════════════════════════════════════════════
-type Lang = 'en' | 'es';
+type Lang = Language;
 
-const i18n: Record<Lang, Record<string, string>> = {
+const i18n: { en: Record<string, string> } & Partial<Record<Lang, Record<string, string>>> = {
   en: {
     backToDashboard: '← Back to Dashboard',
     modules: 'modules',
@@ -149,7 +151,7 @@ export default function CoursePageClient({
   language,
   courseSlug,
 }: Props) {
-  const t = i18n[language];
+  const t = localizeDict(i18n, language);
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [enrollError, setEnrollError] = useState<string | null>(null);

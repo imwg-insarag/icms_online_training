@@ -1,5 +1,6 @@
 // src/components/admin/SlideMediaAdmin.tsx
 'use client'
+import type { Language, LocalizedText } from '@/lib/i18n/core';
 
 import { useState, useRef, useCallback, useEffect, type MouseEvent } from 'react'
 import { useContainedImageMarkers } from '@/hooks/useContainedImageMarkers'
@@ -7,8 +8,8 @@ import { useImageAspectRatio } from '@/hooks/useImageAspectRatio'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type Lang = 'en' | 'es'
-interface LocalizedField { en: string; es: string }
+type Lang = Language;
+type LocalizedField = LocalizedText
 
 interface HotspotSpot {
   id: number;
@@ -1256,7 +1257,7 @@ function SlideEditor({
   }
 
   // Video/Audio bilingual upload — updates url_en or url_es on the block
-  async function handleBilingualUpload(file: File, type: 'video' | 'audio', lang: 'en' | 'es') {
+  async function handleBilingualUpload(file: File, type: 'video' | 'audio', lang: Language) {
     const setUploading = lang === 'en' ? setUploadingEn : setUploadingEs
     setUploading(true); setUploadMsg(null)
     try {

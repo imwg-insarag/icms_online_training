@@ -5,6 +5,9 @@
 // params, then screenshots this exact page into a PDF via page.pdf(). Kept
 // outside the /courses/[slug] tree so it isn't wrapped by that route's auth
 // guard (Puppeteer has no user session/cookies).
+import { normalizeLanguage } from '@/lib/i18n/core';
+import { notFound } from 'next/navigation'
+import { verifyPrintParams } from '@/lib/certificate/signing'
 
 import CertificateSheet, { CERT_WIDTH, CERT_HEIGHT } from '@/components/courses/CertificateSheet'
 import { getCertificateStrings } from '@/lib/certificate/text'
@@ -30,9 +33,15 @@ export default function CertificatePrintPage({
     certNumber?: string
     lang?: string
     signatureUrl?: string
+    exp?: string
+    sig?: string
   }
 }) {
-  const lang = searchParams.lang === 'es' ? 'es' : 'en'
+  // Only the PDF route (which checked the user's identity and course
+  // completion) can produce a valid signature for these parameters.
+  if (!verifyPrintParams(searchParams)) notFound()
+
+  const lang = normalizeLanguage(searchParams.lang)
   const certNumber = searchParams.certNumber || ''
   const T = getCertificateStrings(lang, certNumber)
 
@@ -53,6 +62,7 @@ export default function CertificatePrintPage({
           line1={T.line1}
           recLine={T.recLine}
           conf={T.conf}
+          lang={lang}
         />
       </div>
     </div>

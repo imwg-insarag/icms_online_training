@@ -3,6 +3,8 @@
 // ICMS Learning Platform — Course & Enrollment Types
 // Alinhado com o schema consolidado v7.0.0
 // ============================================================
+import { trEn } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 export type CourseStatus = 'draft' | 'active' | 'archived' | 'coming_soon';
 export type EnrollmentStatus = 'enrolled' | 'in_progress' | 'completed' | 'dropped';
@@ -124,7 +126,7 @@ export interface AvailableCourseData {
 
 export function getLocalized(
   field: LocalizedText | null | undefined,
-  language: 'en' | 'es'
+  language: Language
 ): string {
   if (!field) return '';
 
@@ -132,15 +134,14 @@ export function getLocalized(
   if (typeof field === 'string') {
     try {
       const parsed = JSON.parse(field);
-      return normalizeLocalizedValue(parsed[language] || parsed['en'] || '');
+      return normalizeLocalizedValue(pickLocalized(parsed, language));
     } catch {
       return field;
     }
   }
 
   // Objeto normal: {en: "...", es: "..."}
-  const value = field[language] || field['en'] || '';
-  return normalizeLocalizedValue(value);
+  return normalizeLocalizedValue(pickLocalized(field, language));
 }
 
 /**
@@ -155,4 +156,16 @@ function normalizeLocalizedValue(value: unknown): string {
     return value;
   }
   return String(value || '');
+}
+
+// Value for `language` (string or string[]), falling back to English; for the
+// added languages, English strings also go through the UI locale files.
+function pickLocalized(field: any, language: Language): any {
+  if (!field || typeof field !== 'object') return field ?? '';
+  const own = field[language];
+  const hasOwn = Array.isArray(own) ? own.length > 0 : typeof own === 'string' && own.trim() !== '';
+  if (hasOwn) return own;
+  const en = field.en ?? '';
+  if (language === 'es') return field.es || en;
+  return typeof en === 'string' ? trEn(en, language) : en;
 }

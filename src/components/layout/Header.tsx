@@ -1,5 +1,7 @@
 // src/components/layout/Header.tsx
 // Main header component with INSARAG logo, trainings dropdown (right-aligned), and auth
+import { normalizeLanguage } from '@/lib/i18n/core';
+import type { Language } from '@/lib/i18n/core';
 
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +19,7 @@ export default async function Header() {
   const { data: { user } } = await supabase.auth.getUser();
   
   // Get preferred language
-  let preferredLanguage: 'en' | 'es' = 'en';
+  let preferredLanguage: Language = 'en';
   
   if (user) {
     const { data: profile } = await supabase
@@ -26,7 +28,7 @@ export default async function Header() {
       .eq('id', user.id)
       .single();
     
-    preferredLanguage = profile?.preferred_language || 'en';
+    preferredLanguage = normalizeLanguage(profile?.preferred_language);
   } else {
     preferredLanguage = await getCurrentLanguage();
   }
@@ -113,7 +115,7 @@ async function UserMenuButton({
   compact = false,
 }: {
   userId: string;
-  language: 'en' | 'es';
+  language: Language;
   compact?: boolean;
 }) {
   const supabase = await createClient();

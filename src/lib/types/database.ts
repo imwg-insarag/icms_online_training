@@ -1,12 +1,11 @@
 // src/lib/types/database.ts
 // Database types for ICMS3.0 Platform - Schema v6.0.0
 
-export type Language = 'en' | 'es';
+export type { Language } from '@/lib/i18n/core';
+import type { LocalizedText, Language } from '@/lib/i18n/core';
 
-export type BilingualText = {
-  en: string;
-  es: string;
-};
+// Kept under its historical name: { en, es } plus optional pt/tr/zh/ja/ko/ru.
+export type BilingualText = LocalizedText;
 
 // ==========================================
 // COURSES

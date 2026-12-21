@@ -3,6 +3,7 @@
 // any slide's title. Admin-gated.
 
 import { NextRequest, NextResponse } from 'next/server'
+import { mergeLocalized } from '@/lib/i18n/core'
 import { createClient } from '@/lib/supabase/server'
 
 type AdminProfile = {
@@ -45,9 +46,12 @@ export async function PATCH(
     return NextResponse.json({ error: 'Invalid title' }, { status: 400 })
   }
 
+  const current = await supabase.from('course_modules').select('title').eq('id', params.moduleId).single()
+  const mergedTitle = mergeLocalized((current.data as { title?: unknown } | null)?.title, body.title)
+
   const updateResult = await supabase
     .from('course_modules')
-    .update({ title: body.title } as never)
+    .update({ title: mergedTitle } as never)
     .eq('id', params.moduleId)
     .select('id, title')
 
@@ -65,5 +69,5 @@ export async function PATCH(
     )
   }
 
-  return NextResponse.json({ title: body.title })
+  return NextResponse.json({ title: mergedTitle })
 }
