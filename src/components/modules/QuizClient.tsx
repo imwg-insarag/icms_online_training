@@ -305,7 +305,7 @@ export default function QuizClient({
               {t.quizTitle}
             </p>
             <p className="text-xs font-bold text-gray-900">
-              Module {mod.moduleNumber}: {loc(mod.title, language)}
+              {tr('Module {n}', language).replace('{n}', String(mod.moduleNumber))}: {loc(mod.title, language)}
             </p>
           </div>
         </div>
@@ -327,7 +327,7 @@ export default function QuizClient({
               {t.quizTitle}
             </h1>
             <p className="mb-6 text-center text-sm text-gray-500">
-              Module {mod.moduleNumber}: {loc(mod.title, language)}
+              {tr('Module {n}', language).replace('{n}', String(mod.moduleNumber))}: {loc(mod.title, language)}
             </p>
 
             {/* Already passed banner */}
