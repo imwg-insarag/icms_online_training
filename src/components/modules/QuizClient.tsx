@@ -4,6 +4,7 @@ import { localizeDict, tr } from '@/lib/i18n/core';
 import type { Language } from '@/lib/i18n/core';
 
 import { useState, useTransition, useRef, useEffect } from 'react';
+import { shuffleQuestionOptions, OPTION_LETTERS } from '@/lib/utils/shuffleOptions';
 import { submitQuiz } from '@/lib/actions/quiz';
 import type { QuizClientQuestion, QuizResult, QuestionResult } from '@/lib/types/quiz';
 import type { LocalizedText } from '@/lib/types/courses';
@@ -152,7 +153,7 @@ type Phase = 'intro' | 'quiz' | 'results';
 export default function QuizClient({
   course,
   module: mod,
-  questions,
+  questions: rawQuestions,
   alreadyPassed,
   bestScore,
   attemptsTaken,
@@ -163,6 +164,8 @@ export default function QuizClient({
   language,
 }: Props) {
   const t = localizeDict(i18n, language);
+  // Shuffled on the client when an attempt starts (see shuffleOptions.ts).
+  const [questions, setQuestions] = useState(rawQuestions);
   const [phase, setPhase] = useState<Phase>('intro');
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -237,6 +240,7 @@ export default function QuizClient({
     setCurrentQ(0);
     setResult(null);
     setError(null);
+    setQuestions(shuffleQuestionOptions(rawQuestions));
     setPhase('quiz');
   };
 
@@ -417,7 +421,7 @@ export default function QuizClient({
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
               {canAttempt && total > 0 && (
                 <button
-                  onClick={() => { setPhase('quiz'); setAnswers({}); setCurrentQ(0); }}
+                  onClick={() => { setQuestions(shuffleQuestionOptions(rawQuestions)); setPhase('quiz'); setAnswers({}); setCurrentQ(0); }}
                   className="rounded-lg bg-[#FF6B35] px-8 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E55A2B]"
                 >
                   {t.startQuiz}
@@ -489,7 +493,7 @@ export default function QuizClient({
 
               {/* Options */}
               <div className="space-y-3">
-                {currentQuestion.options.map((opt) => {
+                {currentQuestion.options.map((opt, oi) => {
                   const isSelected = answers[String(currentQuestion.question_number)] === opt.id;
                   return (
                     <button
@@ -504,7 +508,7 @@ export default function QuizClient({
                       <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
                         isSelected ? 'bg-[#0B4A7C] text-white' : 'bg-gray-100 text-gray-500'
                       }`}>
-                        {opt.id.toUpperCase()}
+                        {OPTION_LETTERS[oi] ?? opt.id.toUpperCase()}
                       </span>
                       <span className={`text-sm sm:text-base ${
                         isSelected ? 'font-medium text-gray-900' : 'text-gray-600'
@@ -727,7 +731,7 @@ function QuestionResultCard({
         </p>
 
         <div className="space-y-2">
-          {question.options.map((opt) => {
+          {question.options.map((opt, oi) => {
             const isSelected = qr.selectedAnswer === opt.id;
             const isCorrect = qr.correctAnswer === opt.id;
 
@@ -747,7 +751,7 @@ function QuestionResultCard({
                       ? 'bg-red-400 text-white'
                       : 'bg-gray-200 text-gray-500'
                 }`}>
-                  {opt.id.toUpperCase()}
+                  {OPTION_LETTERS[oi] ?? opt.id.toUpperCase()}
                 </span>
                 <div className="flex-1">
                   <span>{loc(opt.text, language)}</span>
