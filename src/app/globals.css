@@ -74,3 +74,23 @@ textarea {
     margin: 0;
   }
 }
+
+/* ── Arabic / right-to-left ─────────────────────────────────────────────
+   <html dir="rtl"> mirrors flex rows and text flow automatically. These
+   rules cover the physical Tailwind utilities used across the components
+   (text-left/right, left/right margins and space-x) and the Arabic font. */
+[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-roboto), system-ui, sans-serif;
+}
+[lang="ar"] .font-serif,
+[lang="ar"] h1, [lang="ar"] h2, [lang="ar"] h3 {
+  font-family: var(--font-arabic), var(--font-playfair), serif;
+}
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+[dir="rtl"] .space-x-1 > :not([hidden]) ~ :not([hidden]),
+[dir="rtl"] .space-x-2 > :not([hidden]) ~ :not([hidden]),
+[dir="rtl"] .space-x-3 > :not([hidden]) ~ :not([hidden]),
+[dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}

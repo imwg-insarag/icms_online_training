@@ -1,7 +1,7 @@
 // src/app/api/admin/translations/route.ts
 // Admin-only export/import of course-content translations.
 //
-//   GET  ?course=<slug>&lang=<pt|tr|zh|ja|ko|ru|es>
+//   GET  ?course=<slug>&lang=<pt|tr|zh|ja|ko|ru|ar|es>
 //        → every localized text of the course with its English (and Spanish)
 //          source and the value currently stored for <lang>.
 //   POST { course, lang, entries: [{ key, value }] }

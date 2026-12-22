@@ -1,6 +1,6 @@
 // src/app/admin/translations/page.tsx
 // Admin panel — export a course's texts for translation and import the
-// translated file back (pt, tr, zh, ja, ko, ru, or Spanish corrections).
+// translated file back (pt, tr, zh, ja, ko, ru, ar, or Spanish corrections).
 // Protected: admin role only
 
 import { redirect } from 'next/navigation'

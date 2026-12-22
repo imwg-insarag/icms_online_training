@@ -1,11 +1,11 @@
 -- scripts/add-languages-pt-tr-zh-ja-ko-ru.sql
--- Allow the six new interface languages in profiles.preferred_language.
+-- Allow the seven added interface languages (incl. Arabic) in profiles.preferred_language.
 -- Safe to run more than once. Works whether the column is plain text with a
 -- CHECK constraint, or a Postgres enum type.
 --
 -- Course content needs no schema change: titles, slide blocks, quiz and exam
 -- questions are JSONB objects ({ "en": ..., "es": ... }) and simply gain
--- "pt", "tr", "zh", "ja", "ko", "ru" keys. Missing keys fall back to English.
+-- "pt", "tr", "zh", "ja", "ko", "ru", "ar" keys. Missing keys fall back to English.
 
 DO $$
 DECLARE
@@ -27,7 +27,7 @@ BEGIN
 
   IF EXISTS (SELECT 1 FROM pg_type t WHERE t.typname = col_type AND t.typtype = 'e') THEN
     -- Enum column: add the missing values.
-    FOREACH lang IN ARRAY ARRAY['pt','tr','zh','ja','ko','ru'] LOOP
+    FOREACH lang IN ARRAY ARRAY['pt','tr','zh','ja','ko','ru','ar'] LOOP
       EXECUTE format('ALTER TYPE %I ADD VALUE IF NOT EXISTS %L', col_type, lang);
     END LOOP;
   ELSE
@@ -44,6 +44,6 @@ BEGIN
 
     ALTER TABLE public.profiles
       ADD CONSTRAINT profiles_preferred_language_check
-      CHECK (preferred_language IN ('en','es','pt','tr','zh','ja','ko','ru'));
+      CHECK (preferred_language IN ('en','es','pt','tr','zh','ja','ko','ru','ar'));
   END IF;
 END $$;
