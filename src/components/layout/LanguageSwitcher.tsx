@@ -12,6 +12,8 @@ interface LanguageSwitcherProps {
   variant?: 'light' | 'dark';
   /** Called instead of a router refresh (e.g. client-only pages). */
   onSelect?: (lang: Language) => void;
+  /** Which edge the dropdown aligns to (use 'left' inside the mobile menu). */
+  align?: 'left' | 'right';
 }
 
 export default function LanguageSwitcher({
@@ -19,6 +21,7 @@ export default function LanguageSwitcher({
   userId,
   variant = 'dark',
   onSelect,
+  align = 'right',
 }: LanguageSwitcherProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -103,7 +106,7 @@ export default function LanguageSwitcher({
         <ul
           role="listbox"
           aria-label="Language"
-          className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-xl"
+          className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} z-50 mt-2 w-48 overflow-hidden rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-xl`}
         >
           {LANGUAGES.map((lang) => {
             const active = lang === language;

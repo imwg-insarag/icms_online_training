@@ -5,6 +5,7 @@ import { localizeDict, tr } from '@/lib/i18n/core';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { submitFinalExam } from '@/lib/actions/finalExam';
+import { shuffleQuestionOptions } from '@/lib/utils/shuffleOptions';
 import type {
   FinalExamClientQuestion,
   FinalExamResult,
@@ -159,7 +160,7 @@ type Phase = 'intro' | 'exam' | 'results';
 export default function FinalExamClient({
   course,
   enrollmentId,
-  questions,
+  questions: rawQuestions,
   alreadyPassed,
   bestScore,
   attemptsTaken,
@@ -171,6 +172,9 @@ export default function FinalExamClient({
   language,
 }: Props) {
   const t = localizeDict(i18n, language);
+  // Options are shown in the stored order until the exam starts, then shuffled
+  // on the client (avoids a hydration mismatch and reshuffles on every attempt).
+  const [questions, setQuestions] = useState(rawQuestions);
   const totalQ = questions.length;
 
   const [phase, setPhase] = useState<Phase>('intro');
@@ -350,7 +354,7 @@ export default function FinalExamClient({
                   </p>
                 ) : canAttempt ? (
                   <button
-                    onClick={() => setPhase('exam')}
+                    onClick={() => { setQuestions(shuffleQuestionOptions(rawQuestions)); setPhase('exam'); }}
                     className="rounded-lg bg-[#0B4A7C] px-10 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#083457] hover:shadow-md"
                   >
                     {t.startExam}

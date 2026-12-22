@@ -17,8 +17,9 @@ import zh from './locales/zh.json';
 import ja from './locales/ja.json';
 import ko from './locales/ko.json';
 import ru from './locales/ru.json';
+import ar from './locales/ar.json';
 
-export const LANGUAGES = ['en', 'es', 'pt', 'tr', 'zh', 'ja', 'ko', 'ru'] as const;
+export const LANGUAGES = ['en', 'es', 'pt', 'tr', 'zh', 'ja', 'ko', 'ru', 'ar'] as const;
 export type Language = (typeof LANGUAGES)[number];
 export type ExtraLanguage = Exclude<Language, 'en' | 'es'>;
 
@@ -36,12 +37,20 @@ export const LANGUAGE_META: Record<
   ja: { label: '日本語', nativeName: '日本語', englishName: 'Japanese', locale: 'ja-JP' },
   ko: { label: '한국어', nativeName: '한국어', englishName: 'Korean', locale: 'ko-KR' },
   ru: { label: 'RU', nativeName: 'Русский', englishName: 'Russian', locale: 'ru-RU' },
+  ar: { label: 'ع', nativeName: 'العربية', englishName: 'Arabic', locale: 'ar-u-nu-latn' },
 };
+
+/** Languages written right-to-left (the page gets dir="rtl"). */
+export const RTL_LANGUAGES: readonly Language[] = ['ar'];
+
+export function isRtl(lang: Language): boolean {
+  return RTL_LANGUAGES.includes(lang);
+}
 
 /** Languages written in CJK scripts (certificate PDF needs a CJK font). */
 export const CJK_LANGUAGES: readonly Language[] = ['zh', 'ja', 'ko'];
 
-const DICTIONARIES: Record<ExtraLanguage, Record<string, string>> = { pt, tr: trDict, zh, ja, ko, ru };
+const DICTIONARIES: Record<ExtraLanguage, Record<string, string>> = { pt, tr: trDict, zh, ja, ko, ru, ar };
 
 export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value);

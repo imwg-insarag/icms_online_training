@@ -13,6 +13,7 @@ const CJK_FONTS: Partial<Record<Language, string>> = {
   zh: 'Noto Sans SC',
   ja: 'Noto Sans JP',
   ko: 'Noto Sans KR',
+  ar: 'Noto Naskh Arabic',
 }
 
 const BLUE      = '#0B4A7C'
@@ -51,7 +52,7 @@ export default function CertificateSheet({
   }
 
   return (
-    <div style={container} lang={lang}>
+    <div style={container} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {cjkFont && (
         // eslint-disable-next-line @next/next/no-css-tags
         <link
